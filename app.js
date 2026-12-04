@@ -27,6 +27,7 @@ var SUN='<svg width="40" height="40" viewBox="0 0 48 48"><g stroke="#d8b45c" str
 var MOON='<svg width="40" height="40" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 31A21 21 0 0 1 30 6z" fill="#d8b45c"/><path d="M14 12l1.6 3.4L19 17l-3.4 1.6L14 22l-1.6-3.4L9 17l3.4-1.6z" fill="#f6e7b8"/></svg>';
 var SUNS='<svg width="26" height="26" viewBox="0 0 48 48"><g stroke="#d8b45c" stroke-width="2.5" fill="none"><circle cx="24" cy="24" r="9" fill="#d8b45c" fill-opacity=".9" stroke="none"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/></g></svg>';
 var MOONS='<svg width="26" height="26" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 31A21 21 0 0 1 30 6z" fill="#d8b45c"/></svg>';
+var BELL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d8b45c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
 var GEAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d8b45c" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>';
 var STAR_DONE='<svg class="done-star" viewBox="0 0 110 110"><g fill="none" stroke="#d8b45c" stroke-width="3"><rect x="28" y="28" width="54" height="54"/><rect x="28" y="28" width="54" height="54" transform="rotate(45 55 55)"/></g><circle cx="55" cy="55" r="14" fill="#d8b45c"/><path d="M48 55l5 5 10-11" stroke="#0b2f2a" stroke-width="4" fill="none"/></svg>';
 
@@ -46,7 +47,8 @@ function tasbihSVG(done,total){
   s+='<path d="M'+(cx-10)+' '+(t0+10)+' h20 l-1.5 10 h-17 z" fill="#f6e7b8" opacity=".35"/>';
   s+='<circle class="core" cx="'+cx+'" cy="'+cy+'" r="86" fill="url(#bead)" stroke="#d8b45c" stroke-width="3"/>';
   s+='<circle cx="'+cx+'" cy="'+cy+'" r="78" fill="none" stroke="#f6e7b8" stroke-opacity=".4" stroke-width="1"/>';
-  s+='<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" font-family="ReemKufi" font-size="56" fill="#f6e7b8">'+ar(done)+'</text>';
+  if(done===0)s+='<text x="'+cx+'" y="'+(cy+10)+'" text-anchor="middle" font-family="Amiri" font-size="36" fill="#f6e7b8">ابدأ</text>';
+  else s+='<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" font-family="Amiri" font-size="52" fill="#f6e7b8">'+ar(done)+'</text>';
   s+='<text x="'+cx+'" y="'+(cy+34)+'" text-anchor="middle" font-family="Amiri" font-size="20" fill="#e8efe9">من '+ar(total)+'</text>';
   s+='</svg>';
   return s;
@@ -90,10 +92,12 @@ function home(){
    +'<div class="cards">'
    +'<div class="card" id="cm">'+SUN+'<div class="t">أذكار الصباح</div><div class="d">ابدأ يومك بالذكر</div><div class="p">'+prog('morning',mTot)+'</div></div>'
    +'<div class="card" id="ce">'+MOON+'<div class="t">أذكار المساء</div><div class="d">اختم يومك بالذكر</div><div class="p">'+prog('evening',eTot)+'</div></div>'
-   +'</div></div>';
+   +'</div>'
+   +'<div class="rem-btn" id="rem">'+BELL+'<span>منبه الأذكار</span></div></div>';
   document.getElementById('cm').onclick=function(){vibrate(20);flow('morning')};
   document.getElementById('ce').onclick=function(){vibrate(20);flow('evening')};
   document.getElementById('gear').onclick=function(){vibrate(20);settings()};
+  document.getElementById('rem').onclick=function(){vibrate(20);settings()};
 }
 
 // ---------- flow ----------
@@ -105,13 +109,13 @@ function flow(sec){
   render();
   function render(){
     var it=items[st.i];
-    var len=it.text.length,sz=len<=110?'sz0':len<=190?'sz1':'sz2';
+    var len=it.text.length,sz=len<=110?'sz0':len<=190?'sz1':len<=330?'sz2':'sz3',scr=len>190?' scr':'';
     root.innerHTML=
      '<div class="screen" style="padding:26px 20px 56px">'
      +'<div class="top"><span class="back" id="back">→</span><span class="ptitle">'+title+'</span></div>'
      +'<div class="pbar"><i style="width:'+Math.round(100*st.i/items.length)+'%"></i></div>'
      +'<div class="pnum">ذكر '+ar(st.i+1)+' من '+ar(items.length)+'</div>'
-     +'<div class="dhikr '+sz+'">'+it.text+'</div>'
+     +'<div class="dhikr '+sz+scr+'">'+it.text+'</div>'
      +'<div class="src">'+(it.src?it.src+' · ':'')+'<b>'+cntPhrase(it.count)+'</b></div>'
      +'<div class="spacer"></div>'
      +'<div class="tasbih" id="tas">'+tasbihSVG(st.c,it.count)+'</div>'
