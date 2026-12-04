@@ -117,7 +117,6 @@ function flow(sec){
      +'<div class="pnum">ذكر '+ar(st.i+1)+' من '+ar(items.length)+'</div>'
      +'<div class="dhikr '+sz+scr+'">'+it.text+'</div>'
      +'<div class="src">'+(it.src?it.src+' · ':'')+'<b>'+cntPhrase(it.count)+'</b></div>'
-     +'<div class="spacer"></div>'
      +'<div class="tasbih" id="tas">'+tasbihSVG(st.c,it.count)+'</div>'
      +'<div class="hint">اضغط السبحة للعدّ</div>'
      +'</div>';
