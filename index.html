@@ -35,7 +35,7 @@ h1{font-family:ReemKufi;font-size:31px;color:#d8b45c;margin-top:16px;font-weight
 .sub{font-size:18px;color:#e8efe9;margin-top:6px;text-align:center;opacity:.9}
 .orn{margin-top:8px}
 .skyline{position:absolute;bottom:-30px;left:0;pointer-events:none}
-.cards{margin-top:30px;width:100%;display:flex;flex-direction:column;gap:42px}
+.cards{margin-top:24px;width:100%;display:flex;flex-direction:column;gap:26px}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 12px 16px;cursor:pointer;
  background:linear-gradient(180deg,#1a5148 0%,#0f3b36 45%,#0a2a25 100%);
  border:2px solid #d8b45c;border-radius:80px 80px 18px 18px;
@@ -57,10 +57,16 @@ h1{font-family:ReemKufi;font-size:31px;color:#d8b45c;margin-top:16px;font-weight
 .pbar{width:100%;height:6px;background:rgba(216,180,92,.2);border-radius:3px;margin-top:12px;overflow:hidden}
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,#2f8a79,#1f6b5d);border-radius:3px;transition:width .3s}
 .pnum{margin-top:6px;font-size:14px;color:#b9cfc7}
-.dhikr{display:flex;align-items:center;justify-content:center;text-align:center;color:#f6e7b8;padding:6px 6px 0;min-height:170px;max-height:250px;overflow:hidden}
+.dhikr{flex:1;width:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#f6e7b8;padding:6px 6px 0;min-height:120px;overflow:hidden}
+.dhikr.scr{display:block;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d8b45c transparent}
+.dhikr.scr::-webkit-scrollbar{width:4px}
+.dhikr.scr::-webkit-scrollbar-thumb{background:rgba(216,180,92,.5);border-radius:2px}
 .dhikr.sz0{font-size:24px;line-height:2.0}
 .dhikr.sz1{font-size:21px;line-height:1.9}
 .dhikr.sz2{font-size:17.5px;line-height:1.75}
+.dhikr.sz3{font-size:16px;line-height:1.7}
+.rem-btn{margin-top:22px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;cursor:pointer;font-family:ReemKufi;font-size:20px;color:#d8b45c;background:rgba(9,39,34,.75);border:2px solid #d8b45c;border-radius:16px;box-shadow:0 6px 0 #051e1a,0 10px 18px rgba(0,0,0,.5)}
+.rem-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #051e1a,0 5px 10px rgba(0,0,0,.5)}
 .src{font-size:15px;color:#b9cfc7;margin:2px 0 2px;text-align:center}
 .src b{color:#d8b45c;font-weight:400}
 .spacer{flex:1;min-height:4px}
